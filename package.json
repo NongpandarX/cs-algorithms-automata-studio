@@ -1,0 +1,21 @@
+{
+  "name": "cs-algorithms-automata-studio",
+  "version": "1.0.0",
+  "description": "Interactive Data Structures, Graph & Sorting Algorithms, and Theory of Computation (DFA/NFA) Studio.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "data-structures",
+    "algorithms",
+    "theory-of-computation",
+    "dfa",
+    "nfa",
+    "pathfinding",
+    "visualizer"
+  ],
+  "author": "Thananchai Pantharach <Thananchai.p@kkumail.com>",
+  "license": "MIT"
+}
