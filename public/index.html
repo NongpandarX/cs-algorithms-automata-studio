@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS Algorithms &amp; Automata Studio</title>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>CS Algorithms &amp; Automata Studio</h1>
+        <p class="subtitle">Data Structures • Analysis of Algorithms • Theory of Computation (KKU CS)</p>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="sorting">Sorting Visualizer</button>
+        <button class="tab" data-tab="pathfinding">Graph Pathfinding</button>
+        <button class="tab" data-tab="automata">DFA Simulator</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="tab-sorting" class="panel">
+        <div class="controls">
+          <select id="sortAlgo">
+            <option value="quick">QuickSort — O(n log n) avg</option>
+            <option value="merge">MergeSort — O(n log n) worst</option>
+            <option value="heap">HeapSort — O(n log n) in-place</option>
+          </select>
+          <button id="shuffleBtn" class="btn">Shuffle Array</button>
+          <button id="runSortBtn" class="btn primary">Run Sort</button>
+          <span id="sortMetrics" class="metrics"></span>
+        </div>
+        <div id="bars" class="bars"></div>
+      </section>
+
+      <section id="tab-pathfinding" class="panel hidden">
+        <div class="controls">
+          <select id="pathAlgo">
+            <option value="astar">A* Search (Manhattan)</option>
+            <option value="dijkstra">Dijkstra's Algorithm</option>
+            <option value="bfs">Breadth-First Search (BFS)</option>
+          </select>
+          <button id="runPathBtn" class="btn primary">Find Shortest Path</button>
+          <button id="clearWallsBtn" class="btn">Clear Walls</button>
+          <span id="pathMetrics" class="metrics">Click cells to toggle walls.</span>
+        </div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <section id="tab-automata" class="panel hidden">
+        <div class="controls">
+          <select id="dfaPreset">
+            <option value="divisibleBy3">Binary Divisible by 3</option>
+            <option value="endsWith01">Binary Ending with "01"</option>
+            <option value="evenZerosAndOnes">Even 0s and Even 1s</option>
+          </select>
+          <input id="dfaInput" type="text" value="1001" placeholder="Enter binary string e.g. 1001" />
+          <button id="runDfaBtn" class="btn primary">Evaluate String</button>
+        </div>
+        <p id="dfaDesc" class="subtitle"></p>
+        <div id="dfaResult" class="result-box"></div>
+        <table class="trace-table">
+          <thead>
+            <tr><th>Step</th><th>Symbol</th><th>From State</th><th>To State</th></tr>
+          </thead>
+          <tbody id="dfaTraceBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="/public/app.js"></script>
+  </body>
+</html>
