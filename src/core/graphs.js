@@ -114,3 +114,64 @@ export function kruskalMST(vertices, edges) {
 
   return { edges: mstEdges, totalWeight };
 }
+
+/**
+ * Prim's Minimum Spanning Tree using MinHeap — O(E log V).
+ */
+export function primMST(vertices, edges) {
+  if (vertices.length === 0) return { edges: [], totalWeight: 0 };
+  const adj = new Map(vertices.map((v) => [v, []]));
+  for (const e of edges) {
+    adj.get(e.u)?.push({ to: e.v, weight: e.weight, edge: e });
+    adj.get(e.v)?.push({ to: e.u, weight: e.weight, edge: e });
+  }
+
+  const visited = new Set([vertices[0]]);
+  const pq = new MinHeap((a, b) => a.weight - b.weight);
+  for (const next of adj.get(vertices[0]) || []) pq.push(next);
+
+  const mstEdges = [];
+  let totalWeight = 0;
+
+  while (pq.size > 0 && mstEdges.length < vertices.length - 1) {
+    const { to, weight, edge } = pq.pop();
+    if (visited.has(to)) continue;
+    visited.add(to);
+    mstEdges.push(edge);
+    totalWeight += weight;
+    for (const next of adj.get(to) || []) {
+      if (!visited.has(next.to)) pq.push(next);
+    }
+  }
+
+  return { edges: mstEdges, totalWeight };
+}
+
+/**
+ * Kahn's Topological Sort for Directed Acyclic Graphs (DAG) — O(V + E).
+ */
+export function kahnTopologicalSort(vertices, directedEdges) {
+  const inDegree = new Map(vertices.map((v) => [v, 0]));
+  const adj = new Map(vertices.map((v) => [v, []]));
+
+  for (const { u, v } of directedEdges) {
+    adj.get(u)?.push(v);
+    inDegree.set(v, (inDegree.get(v) || 0) + 1);
+  }
+
+  const queue = vertices.filter((v) => inDegree.get(v) === 0).sort();
+  const order = [];
+
+  while (queue.length > 0) {
+    const u = queue.shift();
+    order.push(u);
+    for (const v of adj.get(u) || []) {
+      const deg = inDegree.get(v) - 1;
+      inDegree.set(v, deg);
+      if (deg === 0) queue.push(v);
+    }
+  }
+
+  return { hasCycle: order.length !== vertices.length, order };
+}
+
